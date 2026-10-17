@@ -368,6 +368,7 @@
   .keitai-hero p{ font-size:13.5px; color:var(--ink-soft); margin-top:8px; }
 
   .cause-overview{ margin-top:22px; }
+  .cause-overview .co-title{ font-size:17px; font-weight:900; margin-bottom:6px; }
   .cause-overview .intro{ font-size:13.5px; color:var(--ink-soft); margin-bottom:14px; }
   .cause-list{ display:flex; flex-direction:column; gap:8px; margin-bottom:18px; }
   .cause-list:last-child{ margin-bottom:0; }
@@ -723,11 +724,11 @@
   ];
 
   var FLOW = [
-    {t:"バイタルサイン", d:"まず測る。気道・呼吸・循環（ABC）とSpO2・意識レベルを確認する。"},
-    {t:"重症度", d:"ショック徴候、意識状態、呼吸数など複数の指標を組み合わせて重症感を評価する（qSOFA単独でのスクリーニングは推奨されない）。"},
-    {t:"原因検索", d:"病歴聴取と頭の先から足先までの身体診察を行う。留置デバイスは刺入部を実際に見て触り、フォーカスを探す。"},
-    {t:"必要検査", d:"フォーカスに応じた培養・画像検査を行い、菌血症を疑うなら血液培養2セットを追加する。"},
-    {t:"治療・対応方針", d:"感染が原因なら培養提出を優先しつつ、重症なら抗菌薬投与を遅らせない。開始後は培養結果や臨床経過に応じて再評価・狭域化を検討する。DVTや薬剤熱など非感染性の原因では、逆に抗凝固の開始や被疑薬の中止こそが必要な初動になる。"}
+    {t:"バイタルサイン", d:"まず自分で測り直す。体温だけでなく<mark>血圧・脈拍・呼吸数・SpO2・意識レベル</mark>を確認し、気道・呼吸・循環（ABC）に問題がないかを見る。"},
+    {t:"重症度", d:"<mark>ショック徴候・意識の変化・呼吸数の増加</mark>があれば重症として扱い、すぐ上級医に連絡する。単一のスコア（qSOFAなど）だけで重症度を判断しない。"},
+    {t:"原因検索", d:"病歴と、頭の先から足先までの身体診察でフォーカスを探す。<mark>留置デバイスは刺入部を実際に見て触る</mark>。下の「院内発熱の原因」をチェックリストとして使う。"},
+    {t:"必要検査", d:"フォーカスに応じて培養・画像検査を出す。菌血症を疑うなら<mark>抗菌薬投与前に血液培養2セット</mark>を追加する。"},
+    {t:"治療・対応方針", d:"<b>感染性なら</b>：培養を出してから抗菌薬。ただし<mark>重症なら抗菌薬投与を遅らせない</mark>。開始後は培養結果と経過で再評価・狭域化する。<br><b>非感染性なら</b>（DVT・薬剤熱など）：抗凝固の開始や被疑薬の中止が初動になる。"}
   ];
 
   var STORE_KEY = "hatsunetsu30_progress_v1";
@@ -1078,7 +1079,7 @@
     var infectious = GENERAL_CAUSES.infectious;
     var noninfectious = GENERAL_CAUSES.noninfectious;
     var html = '<div class="cause-overview">';
-    html += '<div class="intro">院内発熱の原因は、まず<mark>感染性</mark>を意識して除外し、否定的なら<mark>非感染性</mark>を検討するのが基本の優先順位です。代表的な原因を挙げます。</div>';
+    html += '<h2 class="co-title">院内発熱の原因</h2><div class="intro">まず<mark>感染性</mark>を除外し、否定的なら非感染性を考えるのが基本の順番です。手順3「原因検索」で、上から順に当てはまるものがないか確認しましょう。</div>';
     html += '<div class="section-head infectious"><span class="dot"></span><h2>感染性の原因</h2><span class="count">代表'+infectious.length+'例</span></div>';
     html += '<div class="cause-list infectious">'+infectious.map(causeItemHtml).join("")+'</div>';
     html += '<div class="section-head noninfectious"><span class="dot"></span><h2>非感染性の原因</h2><span class="count">代表'+noninfectious.length+'例</span></div>';
@@ -1100,7 +1101,6 @@
   function renderKeitai(){
     var html = "";
     html += '<div class="keitai-hero"><div class="eyebrow">院内発熱の型</div><h1>どの症例でも、まずこの順番で考える</h1><p>原因が何であれ、院内発熱の初動はこの5ステップが基本の型になります。症例ごとの知識より先に、この流れを体に染み込ませましょう。</p></div>';
-    html += renderCauseOverview();
     html += '<div class="escalation-note"><div class="en-label">⚡ いつでも・早ければ早いほど</div><div class="en-body">上級医への相談はこの流れの「最後」ではありません。判断に迷う・重症感がある時点で、<mark>抗菌薬を選ぶより先に</mark>共有してください。一人で抱え込まないこと自体が初動の一部です。</div></div>';
     html += '<div class="flow">';
     FLOW.forEach(function(f,i){
@@ -1111,6 +1111,7 @@
     });
     html += '</div>';
     html += '<div class="keitai-foot">迷ったら、この5つに立ち返る。</div>';
+    html += renderCauseOverview();
     return html;
   }
 
